@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiattisat Hotel & Resort | โรงแรมเกียรติสัตย์</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Prompt:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- เชื่อมต่อไฟล์ CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-name">KIATTISAT</span>
+        <span class="brand-sub">Hotel &amp; Resort</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#about">เกี่ยวกับเรา</a></li>
+        <li><a href="#rooms">ห้องพัก</a></li>
+        <li><a href="#facilities">สิ่งอำนวยความสะดวก</a></li>
+        <li><a href="#gallery">แกลเลอรี</a></li>
+        <li><a href="#contact">ติดต่อเรา</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="openBookingModal()">จองห้องพัก</button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="เปิดเมนู">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-badge">★ Welcome to Kiattisat Hotel &amp; Resort</div>
+      <h1 class="hero-title">
+        พักผ่อนอย่างเหนือระดับที่<br /><span>Kiattisat Hotel</span>
+      </h1>
+      <p class="hero-desc">
+        ผสานความสง่างามแบบร่วมสมัยเข้ากับความอบอุ่นของการต้อนรับอย่างไทย
+        ท่ามกลางบรรยากาศอันเงียบสงบและเป็นส่วนตัว เพื่อทุกช่วงเวลาแห่งการพักผ่อนที่น่าจดจำ
+      </p>
+      <div class="hero-cta-group">
+        <a href="#rooms" class="btn btn-primary">สำรวจห้องพัก</a>
+        <a href="#facilities" class="btn btn-white-outline">บริการและสิ่งอำนวยความสะดวก</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUICK BOOKING BAR ================= -->
+  <div class="booking-bar-wrapper">
+    <form class="booking-bar" id="quickBookingForm">
+      <div class="booking-field">
+        <label for="qbCheckin">วันที่เช็คอิน (Check-in)</label>
+        <input type="date" id="qbCheckin" required />
+      </div>
+      <div class="booking-field">
+        <label for="qbCheckout">วันที่เช็คเอาท์ (Check-out)</label>
+        <input type="date" id="qbCheckout" required />
+      </div>
+      <div class="booking-field">
+        <label for="qbGuests">จำนวนผู้เข้าพัก</label>
+        <select id="qbGuests">
+          <option value="1">ผู้ใหญ่ 1 ท่าน</option>
+          <option value="2" selected>ผู้ใหญ่ 2 ท่าน</option>
+          <option value="3">ผู้ใหญ่ 3 ท่าน</option>
+          <option value="4">ครอบครัว (4 ท่าน)</option>
+        </select>
+      </div>
+      <div class="booking-field">
+        <label for="qbRoom">ประเภทห้องพัก</label>
+        <select id="qbRoom">
+          <option value="superior">Superior Garden View (฿2,400/คืน)</option>
+          <option value="deluxe">Deluxe King Suite (฿3,800/คืน)</option>
+          <option value="villa">Kiattisat Pool Villa (฿6,500/คืน)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-search">
+        ตรวจสอบห้องว่าง
+      </button>
+    </form>
+  </div>
+
+  <!-- ================= ABOUT SECTION ================= -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-images">
+        <div class="about-img-card tall">
+          <img
+            src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80"
+            alt="โถงต้อนรับโรงแรม Kiattisat"
+          />
+        </div>
+        <div class="about-img-card offset">
+          <img
+            src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80"
+            alt="สระว่ายน้ำบรรยากาศผ่อนคลาย"
+          />
+        </div>
+        <div class="about-badge-box">
+          <strong>4.9 / 5.0</strong>
+          <span>คะแนนความพึงพอใจจากผู้เข้าพัก</span>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <span class="section-tag">About Kiattisat</span>
+        <h2>นิยามใหม่ของความสุขและความเป็นส่วนตัว</h2>
+        <p>
+          <strong>โรงแรมเกียรติสัตย์ (Kiattisat Hotel)</strong> ก่อตั้งขึ้นด้วยความตั้งใจในการสร้างสถานที่พักผ่อนที่มอบทั้งความสะดวกสบายระดับสากลและความอบอุ่นเสมือนบ้าน ไม่ว่าคุณจะเดินทางเพื่อธุรกิจ พักผ่อนกับครอบครัว หรือฮันนีมูน
+        </p>
+        <p>
+          ทุกพื้นที่ภายในโรงแรมได้รับการออกแบบอย่างพิถีพิถัน รายล้อมด้วยพื้นที่สีเขียว สระว่ายน้ำไร้ขอบ และบริการระดับมืออาชีพตลอด 24 ชั่วโมง
+        </p>
+
+        <div class="about-stats">
+          <div class="stat-item">
+            <h4>68+</h4>
+            <p>ห้องพักและวิลล่าหรู</p>
+          </div>
+          <div class="stat-item">
+            <h4>24 ชม.</h4>
+            <p>บริการต้อนรับและรูมเซอร์วิส</p>
+          </div>
+          <div class="stat-item">
+            <h4>100%</h4>
+            <p>อาหารเช้าปรุงสดใหม่ทุกวัน</p>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn btn-outline">สอบถามข้อมูลเพิ่มเติม</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROOMS SECTION ================= -->
+  <section class="section rooms-section" id="rooms">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Accommodations</span>
+        <h2 class="section-title">ห้องพักและห้องสวีท</h2>
+        <p class="section-subtitle">
+          เลือกห้องพักที่ตรงกับไลฟ์สไตล์ของคุณ พร้อมสิ่งอำนวยความสะดวกครบครันและอาหารเช้าสำหรับทุกการเข้าพัก
+        </p>
+      </div>
+
+      <div class="room-filters">
+        <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+        <button class="filter-btn" data-filter="deluxe">ห้องพักมาตรฐาน &amp; ดีลักซ์</button>
+        <button class="filter-btn" data-filter="suite">ห้องสวีท</button>
+        <button class="filter-btn" data-filter="villa">พูลวิลล่า</button>
+      </div>
+
+      <div class="rooms-grid">
+        <!-- Room 1 -->
+        <article class="room-card" data-category="deluxe">
+          <div class="room-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1551918120-9739cb430c6d?auto=format&fit=crop&w=1000&q=80"
+              alt="Superior Garden View"
+            />
+            <div class="room-price-tag">เริ่มต้น <strong>฿2,400</strong> / คืน</div>
+          </div>
+          <div class="room-body">
+            <span class="room-category">Garden Wing</span>
+            <h3 class="room-title">Superior Garden View</h3>
+            <p class="room-desc">
+              ห้องพักตกแต่งโทนอบอุ่นพร้อมระเบียงส่วนตัวเปิดรับวิวสวนธรรมชาติ เหมาะสำหรับผู้ที่ต้องการความเงียบสงบและคุ้มค่า
+            </p>
+            <div class="room-specs">
+              <span>📐 34 ตร.ม.</span>
+              <span>🛏️ 1 คิงไซส์ / เตียงคู่</span>
+              <span>👥 สูงสุด 2 ท่าน</span>
+            </div>
+            <div class="room-footer">
+              <span class="room-perk">✓ รวมอาหารเช้า + Free Wi-Fi</span>
+              <button class="btn btn-primary" onclick="openBookingModal('superior')">จองห้องนี้</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Room 2 -->
+        <article class="room-card" data-category="suite">
+          <div class="room-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1515362778563-6a8d0e44bc0b?auto=format&fit=crop&w=1000&q=80"
+              alt="Deluxe King Suite"
+            />
+            <div class="room-price-tag">เริ่มต้น <strong>฿3,800</strong> / คืน</div>
+          </div>
+          <div class="room-body">
+            <span class="room-category">Executive Suite</span>
+            <h3 class="room-title">Deluxe King Suite</h3>
+            <p class="room-desc">
+              ห้องสวีทกว้างขวาง แยกสัดส่วนห้องนั่งเล่นและห้องนอนอย่างลงตัว พร้อมอ่างอาบน้ำและมุมทำงานส่วนตัว
+            </p>
+            <div class="room-specs">
+              <span>📐 52 ตร.ม.</span>
+              <span>🛏️ 1 ซูเปอร์คิงไซส์</span>
+              <span>👥 สูงสุด 3 ท่าน</span>
+            </div>
+            <div class="room-footer">
+              <span class="room-perk">✓ รวมอาหารเช้า + มินิบาร์</span>
+              <button class="btn btn-primary" onclick="openBookingModal('deluxe')">จองห้องนี้</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Room 3 -->
+        <article class="room-card" data-category="villa">
+          <div class="room-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=80"
+              alt="Kiattisat Pool Villa"
+            />
+            <div class="room-price-tag">เริ่มต้น <strong>฿6,500</strong> / คืน</div>
+          </div>
+          <div class="room-body">
+            <span class="room-category">Private Luxury</span>
+            <h3 class="room-title">Kiattisat Pool Villa</h3>
+            <p class="room-desc">
+              วิลล่าส่วนตัวพร้อมสระว่ายน้ำระบบเกลือ ศาลาพักผ่อนริมสระ และบริการบัตเลอร์ส่วนตัวสำหรับวันพักผ่อนสุดพิเศษ
+            </p>
+            <div class="room-specs">
+              <span>📐 95 ตร.ม.</span>
+              <span>🏊 สระว่ายน้ำส่วนตัว</span>
+              <span>👥 สูงสุด 4 ท่าน</span>
+            </div>
+            <div class="room-footer">
+              <span class="room-perk">✓ Floating Breakfast + รับส่งสนามบิน</span>
+              <button class="btn btn-primary" onclick="openBookingModal('villa')">จองห้องนี้</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FACILITIES SECTION ================= -->
+  <section class="section" id="facilities">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Hotel Facilities</span>
+        <h2 class="section-title">สิ่งอำนวยความสะดวกและบริการ</h2>
+        <p class="section-subtitle">
+          เติมเต็มความสมบูรณ์แบบของการเข้าพักด้วยบริการระดับโรงแรมชั้นนำ
+        </p>
+      </div>
+
+      <div class="facilities-grid">
+        <div class="facility-card">
+          <div class="facility-icon">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M2 12h20M4 16c2 1 4 1 6 0s4-1 6 0 4 1 6 0M6 8V5a2 2 0 012-2h1m6 5V5a2 2 0 012-2h1" />
+            </svg>
+          </div>
+          <h3>สระว่ายน้ำไร้ขอบ</h3>
+          <p>ผ่อนคลายริมสระน้ำระบบเกลือที่ออกแบบให้กลมกลืนกับธรรมชาติ พร้อมบาร์เครื่องดื่มริมสระ</p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3" />
+            </svg>
+          </div>
+          <h3>ห้องอาหาร Kiattisat Kitchen</h3>
+          <p>เสิร์ฟอาหารไทยต้นตำรับและอาหารนานาชาติคัดสรรวัตถุดิบคุณภาพ เปิดให้บริการตลอดทั้งวัน</p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3>สปาและเวลเนส</h3>
+          <p>ฟื้นฟูร่างกายและจิตใจด้วยศาสตร์การนวดไทยและอโรมาเทอราพีโดยผู้เชี่ยวชาญ</p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+          <h3>ฟิตเนส &amp; รถรับส่ง</h3>
+          <p>ห้องออกกำลังกายเปิดให้บริการ 24 ชั่วโมง พร้อมบริการรถรับ-ส่งสนามบินและที่จอดรถฟรี</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROMOTION BANNER ================= -->
+  <section class="promo-banner">
+    <div class="container promo-box">
+      <span class="section-tag">Special Offer</span>
+      <h2>จองตรงผ่านเว็บไซต์ รับส่วนลดพิเศษ 15%</h2>
+      <p>
+        รับสิทธิ์เช็คอินก่อนเวลา เช็คเอาท์ล่วงเวลา (Late Check-out ถึง 14:00 น.) และเครื่องดื่มต้อนรับสุดพิเศษเมื่อจองตรงกับ Kiattisat Hotel
+      </p>
+      <button class="btn btn-primary" onclick="openBookingModal()">รับสิทธิ์และจองเลย</button>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY SECTION ================= -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Gallery</span>
+        <h2 class="section-title">บรรยากาศภายในโรงแรม</h2>
+        <p class="section-subtitle">ชมภาพความประทับใจจากมุมต่างๆ ของโรงแรม Kiattisat</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item span-2">
+          <img
+            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
+            alt="สระว่ายน้ำหลักของโรงแรม"
+          />
+          <div class="gallery-caption">สระว่ายน้ำหลักและพื้นที่พักผ่อน</div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1517840901100-8179e982acb7?auto=format&fit=crop&w=800&q=80"
+            alt="อาคารโรงแรมยามค่ำคืน"
+          />
+          <div class="gallery-caption">บรรยากาศยามค่ำคืน</div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1551918120-9739cb430c6d?auto=format&fit=crop&w=800&q=80"
+            alt="ห้องพักหรู"
+          />
+          <div class="gallery-caption">การตกแต่งภายในห้องพัก</div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80"
+            alt="วิวรีสอร์ท"
+          />
+          <div class="gallery-caption">โซนรีสอร์ทและสวนธรรมชาติ</div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80"
+            alt="มุมพักผ่อนริมสระ"
+          />
+          <div class="gallery-caption">มุมจิบเครื่องดื่มยามเย็น</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="section reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Guest Reviews</span>
+        <h2 class="section-title">เสียงตอบรับจากผู้เข้าพัก</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            “ห้องพักสะอาดมาก เตียงนุ่มหลับสบาย พนักงานยิ้มแย้มและดูแลดีตั้งแต่ก้าวแรกที่เข้ามา อาหารเช้าอร่อยหลากหลาย คุ้มค่ามากครับ”
+          </p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">ท</div>
+            <div class="reviewer-info">
+              <strong>คุณธนกฤต ว.</strong>
+              <span>เข้าพักห้อง Deluxe King Suite</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            “บรรยากาศเงียบสงบและเป็นส่วนตัวมาก มาพักกับครอบครัวที่ Pool Villa เด็กๆ ชอบสระว่ายน้ำมาก จะกลับมาใช้บริการอีกแน่นอนค่ะ”
+          </p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">พ</div>
+            <div class="reviewer-info">
+              <strong>คุณพิมพ์ชนก ส.</strong>
+              <span>เข้าพักห้อง Kiattisat Pool Villa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            “Location is convenient yet peaceful. The design feels luxurious and modern, and the Wi-Fi speed was great for my remote work.”
+          </p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">D</div>
+            <div class="reviewer-info">
+              <strong>David M.</strong>
+              <span>Business Traveler</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info-card">
+        <h3>ติดต่อโรงแรม Kiattisat</h3>
+        <p>
+          สอบถามข้อมูลห้องพัก การจัดงานเลี้ยง ประชุมสัมมนา หรือแจ้งความต้องการพิเศษกับทีมงานของเราได้ทุกวัน
+        </p>
+
+        <ul class="contact-list">
+          <li>
+            <div class="icon-box">📍</div>
+            <div>
+              <strong>ที่ตั้งโรงแรม</strong>
+              <span>99 ถนนเกียรติสัตย์ แขวงลาดพร้าว เขตลาดพร้าว กรุงเทพมหานคร 10230</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-box">📞</div>
+            <div>
+              <strong>โทรศัพท์สำรองห้องพัก</strong>
+              <span>02-999-8888 / 081-234-5678</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-box">✉️</div>
+            <div>
+              <strong>อีเมล &amp; LINE Official</strong>
+              <span>reservation@kiattisathotel.com | LINE: @kiattisathotel</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-box">🕒</div>
+            <div>
+              <strong>เวลาเช็คอิน - เช็คเอาท์</strong>
+              <span>เช็คอิน 14:00 น. | เช็คเอาท์ 12:00 น. (ต้อนรับตลอด 24 ชม.)</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-form-card">
+        <h3>ส่งข้อความถึงเรา</h3>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cName">ชื่อ - นามสกุล</label>
+              <input type="text" id="cName" placeholder="กรอกชื่อของคุณ" required />
+            </div>
+            <div class="form-group">
+              <label for="cPhone">เบอร์โทรศัพท์</label>
+              <input type="tel" id="cPhone" placeholder="08X-XXX-XXXX" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cEmail">อีเมล</label>
+            <input type="email" id="cEmail" placeholder="name@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="cSubject">หัวข้อที่ติดต่อ</label>
+            <select id="cSubject">
+              <option>สอบถามเรื่องการจองห้องพัก</option>
+              <option>จัดงานเลี้ยง / ประชุมสัมมนา</option>
+              <option>บริการรถรับ-ส่งสนามบิน</option>
+              <option>ข้อเสนอแนะและอื่นๆ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cMessage">รายละเอียดเพิ่มเติม</label>
+            <textarea id="cMessage" rows="4" placeholder="พิมพ์ข้อความของคุณที่นี่..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            ส่งข้อความติดต่อ
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand">
+            <span class="brand-name">KIATTISAT</span>
+            <span class="brand-sub">Hotel &amp; Resort</span>
+          </a>
+          <p class="footer-desc">
+            โรงแรมบูติกและรีสอร์ทที่ผสานความหรูหราและความอบอุ่นอย่างลงตัว เพื่อความสุขในทุกการเดินทางของคุณ
+          </p>
+        </div>
+
+        <div>
+          <h4>เมนูลัด</h4>
+          <ul>
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#about">เกี่ยวกับเรา</a></li>
+            <li><a href="#rooms">ห้องพักและราคา</a></li>
+            <li><a href="#facilities">สิ่งอำนวยความสะดวก</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>บริการลูกค้า</h4>
+          <ul>
+            <li><a href="#contact">แผนที่และการเดินทาง</a></li>
+            <li><a href="javascript:void(0)" onclick="openBookingModal()">จองห้องพักออนไลน์</a></li>
+            <li><a href="#contact">นโยบายการยกเลิก</a></li>
+            <li><a href="#contact">คำถามที่พบบ่อย</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>ติดตามข่าวสาร</h4>
+          <p class="newsletter-desc">รับโปรโมชั่นพิเศษและส่วนลดก่อนใคร</p>
+          <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+            <input type="email" required placeholder="อีเมลของคุณ" />
+            <button type="submit" class="btn btn-primary">สมัคร</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Kiattisat Hotel &amp; Resort. All rights reserved.</span>
+        <span>Designed for Luxury &amp; Serenity</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BOOKING MODAL ================= -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeBookingModal()" aria-label="ปิด">&times;</button>
+      <span class="section-tag">Reservation</span>
+      <h3 class="modal-title">สำรองห้องพัก Kiattisat Hotel</h3>
+
+      <form id="modalBookingForm">
+        <div class="form-group">
+          <label for="mRoom">เลือกประเภทห้องพัก</label>
+          <select id="mRoom" onchange="calculateTotal()">
+            <option value="superior" data-price="2400">Superior Garden View — ฿2,400 / คืน</option>
+            <option value="deluxe" data-price="3800">Deluxe King Suite — ฿3,800 / คืน</option>
+            <option value="villa" data-price="6500">Kiattisat Pool Villa — ฿6,500 / คืน</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mCheckin">วันที่เช็คอิน</label>
+            <input type="date" id="mCheckin" required onchange="calculateTotal()" />
+          </div>
+          <div class="form-group">
+            <label for="mCheckout">วันที่เช็คเอาท์</label>
+            <input type="date" id="mCheckout" required onchange="calculateTotal()" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mGuests">จำนวนผู้เข้าพัก</label>
+            <select id="mGuests">
+              <option value="1">1 ท่าน</option>
+              <option value="2" selected>2 ท่าน</option>
+              <option value="3">3 ท่าน</option>
+              <option value="4">4 ท่าน</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mPhone">เบอร์โทรศัพท์ติดต่อ</label>
+            <input type="tel" id="mPhone" placeholder="08X-XXX-XXXX" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mName">ชื่อผู้เข้าพัก</label>
+          <input type="text" id="mName" placeholder="ชื่อ - นามสกุล" required />
+        </div>
+
+        <div class="price-summary">
+          <div class="price-row">
+            <span>จำนวนคืนที่เข้าพัก</span>
+            <span id="summaryNights">1 คืน</span>
+          </div>
+          <div class="price-row">
+            <span>ราคาห้องพักต่อคืน</span>
+            <span id="summaryRate">฿2,400</span>
+          </div>
+          <div class="price-row total">
+            <span>ยอดรวมโดยประมาณ (รวมภาษีแล้ว)</span>
+            <span id="summaryTotal">฿2,400</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          ยืนยันการสำรองห้องพัก
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div class="toast" id="toast"></div>
+
+  <!-- เชื่อมต่อไฟล์ JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
